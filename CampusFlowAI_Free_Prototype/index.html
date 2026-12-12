@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFlow AI | NEXORA</title>
+<style>
+:root{--navy:#101b33;--navy2:#182846;--wine:#8e3150;--bg:#f4f5f8;--card:#fff;--muted:#718096;--line:#e6e9ef;--green:#16845b;--amber:#b7791f;--red:#c04444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;color:#202b3c}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:var(--navy);color:#fff;padding:25px 16px}.brand{font-size:21px;font-weight:800;letter-spacing:.2px;padding:4px 10px 28px}.brand span{color:#e7a4b8}.tag{font-size:10px;color:#aebbd0;letter-spacing:1.5px;margin:0 10px 12px}.nav button{width:100%;background:transparent;border:0;color:#c6d0df;text-align:left;padding:12px;border-radius:9px;margin:3px 0;cursor:pointer;font-size:14px}.nav button.active,.nav button:hover{background:#263956;color:white}.sidefoot{position:sticky;top:90vh;margin:38px 10px 0;color:#aebbd0;font-size:12px}.main{min-width:0}.top{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.top small{color:var(--muted)}.user{background:#f2e8ed;color:var(--wine);padding:9px 12px;border-radius:20px;font-weight:700}.content{padding:28px 30px;max-width:1400px;margin:auto}.page{display:none}.page.active{display:block}.eyebrow{color:var(--wine);font-size:11px;font-weight:800;letter-spacing:1.4px}.heading{font-size:27px;margin:5px 0 4px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 14px #15223b08}.metric{font-size:27px;font-weight:800;color:var(--navy);margin-top:7px}.muted{color:var(--muted)}.section{margin-top:20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sectionhead h3{margin:0;color:var(--navy);font-size:16px}.btn{border:0;background:var(--wine);color:white;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}.btn.secondary{background:#edf0f5;color:var(--navy)}.btn.green{background:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}.table th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#edf0f5;color:#526174}.pill.pending{background:#fff2d9;color:#94600c}.pill.done{background:#e2f4eb;color:#14724e}.pill.high{background:#fde9e9;color:#a52d2d}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #dce1e9;border-radius:8px;font:inherit;background:white}.field textarea{min-height:95px;resize:vertical}.steps{display:flex;flex-direction:column;gap:12px}.step{display:flex;gap:12px;align-items:flex-start}.dot{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#e9edf4;color:var(--navy);font-weight:800;flex:none}.step.done .dot{background:#e1f4e9;color:var(--green)}.step.fail .dot{background:#fde9e9;color:var(--red)}.step strong{display:block}.step small{color:var(--muted)}.notice{padding:12px 14px;background:#fff7e8;border:1px solid #f1dfb9;color:#805a19;border-radius:9px;margin:12px 0}.approval{border:1px solid #ead5dc;background:#fff9fb;border-radius:12px;padding:16px}.empty{padding:30px;text-align:center;color:var(--muted)}.toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:white;padding:12px 17px;border-radius:10px;display:none;box-shadow:0 8px 25px #0002}.small{font-size:12px}.bar{height:8px;background:#edf0f5;border-radius:9px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--wine);width:72%}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:12px}.brand{padding:8px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.sidefoot{display:none}.top{padding:0 16px}.content{padding:20px 15px}.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.heading{font-size:22px}.table{font-size:12px}.table th,.table td{padding:9px 5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand">CampusFlow<span> AI</span></div>
+ <div class="tag">NEXORA · WEB2 AGENTIC AI</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard">▦ &nbsp; Overview</button>
+  <button data-page="requests">☷ &nbsp; Requests</button>
+  <button data-page="agent">✧ &nbsp; Agent workflow</button>
+  <button data-page="approval">✓ &nbsp; Human approval</button>
+  <button data-page="reports">▤ &nbsp; Reports</button>
+ </nav>
+ <div class="sidefoot">LOCAL AI PROTOTYPE<br>AI analysis and request records use your local backend.</div>
+</aside>
+<main class="main">
+<header class="top"><div><strong>Campus Operations</strong><br><small>Autonomous assistance · Demo workspace</small></div><div class="user">NEXORA TEAM</div></header>
+<div class="content">
+<section class="page active" id="dashboard">
+ <div class="eyebrow">COMMAND CENTER</div><h1 class="heading">Good morning, Campus Admin</h1><p class="sub">Monitor requests and let the agent handle repetitive coordination—with your approval.</p>
+ <div class="grid">
+  <div class="card"><div class="muted">Total requests</div><div class="metric" id="mTotal">24</div><small class="muted">Across campus services</small></div>
+  <div class="card"><div class="muted">Awaiting approval</div><div class="metric" id="mPending">1</div><small class="muted">Human decision required</small></div>
+  <div class="card"><div class="muted">Resolved today</div><div class="metric" id="mResolved">0</div><small class="muted">Approved / resolved records</small></div>
+  <div class="card"><div class="muted">Agent success rate</div><div class="metric" id="mApproval">0%</div><small class="muted">Requests with a human decision</small></div>
+ </div>
+ <div class="layout section">
+  <div class="card"><div class="sectionhead"><h3>Recent requests</h3><button class="btn secondary" onclick="showPage('requests')">View all</button></div><table class="table"><thead><tr><th>Request</th><th>Priority</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+  <div class="card"><div class="sectionhead"><h3>Agent capabilities</h3><span class="pill done">Demo ready</span></div>
+   <p>✓ Request classification</p><p>✓ Multi-source synthetic lookup</p><p>✓ Department routing</p><p>✓ Human-in-the-loop approval</p><p>✓ Retry and safe fallback</p><p>✓ Audit timeline and report</p>
+   <div class="notice small">No real student database, email, SMS or campus system is connected.</div>
+  </div>
+ </div>
+</section>
+<section class="page" id="requests">
+ <div class="eyebrow">SERVICE DESK</div><h1 class="heading">Campus requests</h1><p class="sub">Submit a campus request for local AI analysis and database storage.</p>
+ <div class="layout">
+  <div class="card"><h3>New service request</h3><div id="aiConnection" class="notice small">Checking local backend…</div>
+   <div class="field"><label for="requester">Requester name</label><input id="requester" value="Arun Kumar"></div>
+   <div class="field"><label for="category">Category</label><select id="category"><option>Infrastructure</option><option>IT Support</option><option>Hostel</option><option>Academic</option><option>Transport</option></select></div>
+   <div class="field"><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Critical</option></select></div>
+   <div class="field"><label for="description">Describe the issue</label><textarea id="description">Projector in seminar hall is not working before tomorrow's presentation.</textarea></div>
+   <button class="btn" onclick="createRequest()">Create request & run agent →</button>
+  </div>
+  <div class="card"><h3>How the agent works</h3><div class="steps">
+   <div class="step"><div class="dot">1</div><div><strong>Understand</strong><small>Extract intent, category and urgency.</small></div></div>
+   <div class="step"><div class="dot">2</div><div><strong>Retrieve context</strong><small>Check synthetic facility and directory records.</small></div></div>
+   <div class="step"><div class="dot">3</div><div><strong>Plan and route</strong><small>Select the responsible department.</small></div></div>
+   <div class="step"><div class="dot">4</div><div><strong>Validate and recover</strong><small>Retry a simulated tool failure or use fallback.</small></div></div>
+   <div class="step"><div class="dot">5</div><div><strong>Ask for approval</strong><small>Pause before changing status or notifying anyone.</small></div></div>
+  </div></div>
+ </div>
+ <div class="card section"><div class="sectionhead"><h3>All requests</h3><span class="pill" id="dataMode">Live database</span></div><table class="table"><thead><tr><th>ID</th><th>Requester</th><th>Category</th><th>Priority</th><th>Status</th></tr></thead><tbody id="allRows"></tbody></table></div>
+</section>
+<section class="page" id="agent">
+ <div class="eyebrow">AUTONOMOUS EXECUTION</div><h1 class="heading">Agent workflow</h1><p class="sub">A transparent trace of each reasoning and tool-use stage. Live local AI analysis with database-backed request history.</p>
+ <div class="layout">
+  <div class="card"><div class="sectionhead"><h3>Execution trace</h3><span class="pill done" id="runStatus">Idle</span></div><div class="steps" id="trace"><div class="empty">Create a request to start the agent workflow.</div></div></div>
+  <div class="card"><h3>Execution context</h3><p class="muted small">CURRENT REQUEST</p><h2 id="ctxId">—</h2><p id="ctxDesc" class="muted">No request selected.</p><hr style="border:0;border-top:1px solid var(--line)"><p><b>Connected workflow</b></p><p>• Campus directory lookup</p><p>• Facility ticket lookup</p><p>• Department routing</p><p>• Notification draft</p><div class="notice small">AI recommendations are stored locally. Real campus systems and notifications are not connected.</div></div>
+ </div>
+</section>
+<section class="page" id="approval">
+ <div class="eyebrow">HUMAN-IN-THE-LOOP</div><h1 class="heading">Approval queue</h1><p class="sub">The agent cannot perform consequential actions without a human decision.</p>
+ <div id="approvalContent" class="card"><div class="empty">No pending approval. Run a request workflow first.</div></div>
+</section>
+<section class="page" id="reports">
+ <div class="eyebrow">AUDIT & INSIGHTS</div><h1 class="heading">Execution report</h1><p class="sub">A compact audit summary for the selected request.</p>
+ <div class="card" id="reportContent"><div class="empty">Complete a workflow to generate a report.</div></div>
+</section>
+</div></main></div><div class="toast" id="toast"></div>
+<script>
+const API='http://127.0.0.1:8000';
+let requests=[], current=null, trace=[];
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='approval')renderApproval();if(p==='reports')renderReport();if(p==='agent'&&current)loadLogs(current.id)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function priorityClass(p){return ['High','Urgent','Critical'].includes(p)?'high':''}
+function statusClass(s){return /approved|resolved|in progress/i.test(s)?'done':/awaiting|pending/i.test(s)?'pending':''}
+function renderTables(){
+ const rows=requests.map(r=>`<tr><td><b>#${esc(r.id)}</b></td><td>${esc(r.requester||'Campus user')}</td><td>${esc(r.category||'Unclassified')}</td><td><span class="pill ${priorityClass(r.priority)}">${esc(r.priority||'—')}</span></td><td><span class="pill ${statusClass(r.status)}">${esc(r.status||'—')}</span></td></tr>`).join('');
+ $('allRows').innerHTML=rows||'<tr><td colspan="5" class="empty">No saved requests yet.</td></tr>';
+ $('recentRows').innerHTML=requests.slice(0,4).map(r=>`<tr><td><b>#${esc(r.id)}</b><br><small class="muted">${esc(r.category||'')}</small></td><td><span class="pill ${priorityClass(r.priority)}">${esc(r.priority||'—')}</span></td><td><span class="pill ${statusClass(r.status)}">${esc(r.status||'—')}</span></td></tr>`).join('')||'<tr><td colspan="3" class="empty">No recent requests.</td></tr>';
+ $('mTotal').textContent=requests.length;
+ $('mPending').textContent=requests.filter(r=>/awaiting approval/i.test(r.status||'')).length;
+ $('mResolved').textContent=requests.filter(r=>/approved|resolved/i.test(r.status||'')).length;
+ const decided=requests.filter(r=>r.decision&&r.decision!=='Pending').length;
+ $('mApproval').textContent=requests.length?Math.round(decided/requests.length*100)+'%':'0%';
+}
+async function api(path,opts={}){const res=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});let data;try{data=await res.json()}catch{data={}}if(!res.ok)throw new Error(data.detail||`API error ${res.status}`);return data}
+async function checkBackend(){try{const h=await api('/api/health');$('aiConnection').textContent=`Backend: online · Ollama: ${h.ollama} · Model: ${(h.models||[]).join(', ')||'not detected'}`;$('aiConnection').style.background=h.ollama==='online'?'#e2f4eb':'#fff2d9';$('aiConnection').style.color=h.ollama==='online'?'#14724e':'#94600c'}catch(e){$('aiConnection').textContent='Backend unavailable. Start FastAPI and Ollama, then refresh.';$('aiConnection').style.background='#fde9e9';$('aiConnection').style.color='#a52d2d'}}
+function normalize(row){return {id:row.id,requester:row.requester||row.name||'Campus user',description:row.description||'',category:row.category||'Unclassified',priority:row.priority||'Medium',department:row.department||'Unassigned',next_action:row.next_action||'',analysis:row.analysis||'',status:row.status||'Awaiting approval',decision:row.decision||'Pending',created_at:row.created_at}}
+async function loadRequests(){try{const data=await api('/api/requests');requests=data.map(normalize);if(current){current=requests.find(r=>r.id===current.id)||current}renderTables();renderApproval();renderReport()}catch(e){toast('Could not load saved requests: '+e.message)}}
+async function createRequest(){
+ const name=$('requester').value.trim(),desc=$('description').value.trim();if(!name||desc.length<5){toast('Enter requester name and a description of at least 5 characters.');return}
+ const btn=document.querySelector('#requests .card button.btn');btn.disabled=true;btn.textContent='Analyzing with local AI…';
+ current={id:null,requester:name,description:desc,status:'Analyzing',category:'Analyzing',priority:'—',department:'—'};
+ $('ctxId').textContent='New request';$('ctxDesc').textContent=desc;$('runStatus').textContent='Calling local AI';$('trace').innerHTML='<div class="step"><div class="dot">…</div><div><strong>Local AI analysis</strong><small>Sending request to FastAPI and Ollama.</small></div></div>';showPage('agent');
+ try{const result=await api('/api/analyze',{method:'POST',body:JSON.stringify({request:desc,requester:name,category:$('category').value})});current=normalize({...result,description:desc,requester:name});trace=[['done','Request received','Request submitted to the CampusFlow backend.'],['done','Local AI analysis',result.analysis],['done','Department recommendation','Suggested department: '+result.department],['done','Action planning',result.next_action],['done','Human approval gate','Execution paused until a human reviewer decides.']];$('ctxId').textContent='#'+result.id;$('runStatus').textContent='AI analysis complete · approval required';$('trace').innerHTML=trace.map(x=>`<div class="step ${x[0]}"><div class="dot">✓</div><div><strong>${esc(x[1])}</strong><small>${esc(x[2])}</small></div></div>`).join('');await loadRequests();current=requests.find(r=>r.id===result.id)||current;renderApproval();renderReport();toast('AI analysis saved as request #'+result.id)}catch(e){$('runStatus').textContent='Analysis failed';$('trace').innerHTML=`<div class="step fail"><div class="dot">!</div><div><strong>Could not analyze request</strong><small>${esc(e.message)}</small></div></div>`;toast('AI request failed: '+e.message)}finally{btn.disabled=false;btn.textContent='Create request & run agent →'}
+}
+async function loadLogs(id){try{const logs=await api(`/api/requests/${id}/logs`);if(!logs.length)return;$('trace').innerHTML=logs.map((l,i)=>`<div class="step done"><div class="dot">✓</div><div><strong>${esc(l.event)}</strong><small>${esc(l.details||'')} · ${esc(l.created_at||'')}</small></div></div>`).join('')}catch(e){toast('Could not load activity logs: '+e.message)}}
+function renderApproval(){const el=$('approvalContent');const r=requests.find(x=>/awaiting approval/i.test(x.status||''));if(!r){el.innerHTML='<div class="empty">No requests are awaiting approval.</div>';return}el.innerHTML=`<div class="approval"><span class="pill pending">Approval required</span><h2>Request #${esc(r.id)} · ${esc(r.category)}</h2><p>${esc(r.description)}</p><p><b>Priority:</b> ${esc(r.priority)}</p><p><b>Suggested department:</b> ${esc(r.department)}</p><p><b>AI analysis:</b></p><p>${esc(r.analysis)}</p><p><b>Recommended next action:</b> ${esc(r.next_action)}</p><div class="notice">Review the recommendation before recording a decision. Approval does not send a real notification or dispatch staff.</div><button class="btn green" onclick="decide(true,${r.id})">Approve recommendation</button> <button class="btn secondary" onclick="decide(false,${r.id})">Reject</button></div>`}
+async function decide(ok,id){try{const result=await api(`/api/requests/${id}/decision`,{method:'POST',body:JSON.stringify({decision:ok?'approved':'rejected'})});await loadRequests();current=requests.find(r=>r.id===id)||current;renderApproval();renderReport();await loadLogs(id);toast('Decision saved: '+result.decision)}catch(e){toast('Could not save decision: '+e.message)}}
+function renderReport(){const r=current||requests[0];if(!r){$('reportContent').innerHTML='<div class="empty">No saved request to report yet.</div>';return}$('reportContent').innerHTML=`<h2>Request #${esc(r.id)} · Workflow summary</h2><p class="muted">${esc(r.description)}</p><div class="grid"><div><small class="muted">Status</small><h3>${esc(r.status)}</h3></div><div><small class="muted">Department</small><h3>${esc(r.department)}</h3></div><div><small class="muted">Priority</small><h3>${esc(r.priority)}</h3></div><div><small class="muted">Human decision</small><h3>${esc(r.decision)}</h3></div></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>AI analysis</h3><p>${esc(r.analysis)}</p><h3>Recommended next action</h3><p>${esc(r.next_action)}</p><div class="notice small">AI output is a recommendation. No real campus service has been contacted or changed.</div><button class="btn secondary" onclick="window.print()">Print report</button>`}
+async function init(){await checkBackend();await loadRequests();if(requests.length)current=requests[0];renderTables();renderApproval();renderReport()}
+init();
+</script>
+</body></html>
